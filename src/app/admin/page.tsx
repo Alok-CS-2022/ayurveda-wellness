@@ -34,10 +34,35 @@ export default async function AdminPage() {
   }
 
   const therapies = await listAdminTherapies(access).catch(() => null);
+  const publishedCount = therapies?.filter((therapy) => therapy.published).length ?? 0;
+  const draftCount = therapies ? therapies.length - publishedCount : 0;
 
   return (
     <StaffShell name={access.name}>
-      <h1 className="text-4xl">Therapies</h1>
+      <h1 className="text-4xl">Clinic dashboard</h1>
+      <p className="mt-3 text-muted">Manage your clinic services, prices, and visibility.</p>
+
+      {therapies !== null && (
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {[
+            { label: "Total therapies", count: therapies.length },
+            { label: "Published", count: publishedCount },
+            { label: "Unpublished", count: draftCount },
+          ].map((stat) => (
+            <div key={stat.label} className="rounded-xl border border-border bg-surface p-5">
+              <p className="text-sm text-muted">{stat.label}</p>
+              <p className="mt-2 text-3xl font-semibold text-primary">{stat.count}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-semibold">Manage therapies</h2>
+        <Link href="/admin/packages" className="inline-flex min-h-11 items-center rounded-full border border-primary px-5 font-semibold text-primary">
+          Manage packages
+        </Link>
+      </div>
       {!adminWritesEnabled() && <p className="mt-3 text-sm text-muted">Editing is disabled for this deployment.</p>}
       {therapies === null && <p role="alert" className="mt-5">The therapy list is temporarily unavailable.</p>}
       {therapies?.length === 0 && <p className="mt-5 text-muted">There are no therapy records to edit.</p>}
@@ -53,6 +78,9 @@ export default async function AdminPage() {
                 </div>
                 <span className="text-sm text-muted">
                   {therapy.published ? "Published" : "Unpublished"} · {therapy.price_minor === null ? "Package price" : formatCatalogPrice(therapy.price_minor)}
+                </span>
+                <span className="inline-flex min-h-9 items-center rounded-full border border-primary px-4 text-sm font-semibold text-primary">
+                  Edit
                 </span>
               </Link>
             </li>

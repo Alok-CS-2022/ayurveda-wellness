@@ -37,14 +37,14 @@ test("therapy transactions and permissions with mocked staff and real PostgreSQL
   const ownerUrl = localFixtureUrl();
   const writerUrl = new URL(ownerUrl);
   writerUrl.username = "catalog_writer_test";
-  writerUrl.password = "";
+  writerUrl.password = process.env.TEST_WRITER_PASSWORD ?? "";
   const readerUrl = new URL(ownerUrl);
   readerUrl.username = "catalog_web_test";
-  readerUrl.password = "";
+  readerUrl.password = process.env.TEST_READER_PASSWORD ?? "";
 
   const auditUrl = new URL(ownerUrl);
   auditUrl.username = "catalog_audit_test";
-  auditUrl.password = "";
+  auditUrl.password = process.env.TEST_AUDIT_PASSWORD ?? "";
 
   process.env.DATABASE_AUDIT_URL = auditUrl.href;
   process.env.DATABASE_WRITER_URL = writerUrl.href;

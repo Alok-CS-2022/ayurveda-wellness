@@ -32,6 +32,9 @@ export default async function PackagesAdminPage() {
                 <span className="text-sm text-muted">
                   {entry.published ? "Published" : "Unpublished"} | {formatCatalogPrice(entry.price_minor)}
                 </span>
+                <span className="inline-flex min-h-9 items-center rounded-full border border-primary px-4 text-sm font-semibold text-primary">
+                  Edit
+                </span>
               </Link>
             </li>
           ))}

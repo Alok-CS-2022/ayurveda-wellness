@@ -44,7 +44,12 @@ test("package administration with mocked staff and disposable PostgreSQL", async
   function fixtureLogin(username) {
     const url = new URL(ownerUrl);
     url.username = username;
-    url.password = "";
+    url.password = ({
+      catalog_web_test: process.env.TEST_READER_PASSWORD,
+      catalog_writer_test: process.env.TEST_WRITER_PASSWORD,
+      catalog_audit_test: process.env.TEST_AUDIT_PASSWORD,
+      catalog_package_writer_test: process.env.TEST_PACKAGE_WRITER_PASSWORD,
+    })[username] ?? "";
     return url.href;
   }
   process.env.DATABASE_PACKAGE_WRITER_URL = fixtureLogin("catalog_package_writer_test");
