@@ -12,9 +12,9 @@ import {
   Leaf,
   Waves,
 } from "lucide-react";
-import { featuredTherapies } from "@/data/therapies";
+import type { TherapyDetail } from "@/types/services";
 
-const appearance = {
+const appearance: Partial<Record<string, { label?: string; Icon: typeof Leaf; color: string; accent: string }>> = {
   "ayurvedic-massage": {
     label: "Traditional Body Care",
     Icon: Leaf,
@@ -51,14 +51,16 @@ const appearance = {
     color: "from-[#DFE6D6] via-[#E8E8DA] to-[#E8DFCF]",
     accent: "#75825A",
   },
-} satisfies Record<(typeof featuredTherapies)[number]["slug"], {
-  label: string;
-  Icon: typeof Leaf;
-  color: string;
-  accent: string;
-}>;
+};
 
-export default function TherapyShowcase() {
+const defaultAppearance = {
+  label: undefined,
+  Icon: Leaf,
+  color: "from-[#DDE8D8] via-[#E9E7D9] to-[#F4E9D7]",
+  accent: "#52755B",
+};
+
+export default function TherapyShowcase({ therapies }: { therapies: readonly TherapyDetail[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   function scroll(direction: -1 | 1) {
@@ -132,8 +134,9 @@ export default function TherapyShowcase() {
           className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 outline-none focus-visible:ring-2 focus-visible:ring-primary"
           style={{ scrollbarWidth: "thin" }}
         >
-          {featuredTherapies.map((therapy) => {
-            const { Icon, color, accent, label } = appearance[therapy.slug];
+          {therapies.map((therapy) => {
+            const style = Object.prototype.hasOwnProperty.call(appearance, therapy.slug) ? appearance[therapy.slug] : undefined;
+            const { Icon, color, accent, label } = style ?? defaultAppearance;
 
             return (
               <Link
@@ -169,9 +172,11 @@ export default function TherapyShowcase() {
 
                 <div className="flex items-end justify-between gap-3 p-6">
                   <div>
-                    <p className="font-body text-xs font-semibold uppercase tracking-[0.12em] text-accent-strong">
-                      {label}
-                    </p>
+                    {label && (
+                      <p className="font-body text-xs font-semibold uppercase tracking-[0.12em] text-accent-strong">
+                        {label}
+                      </p>
+                    )}
                     <h3 className="mt-2 font-heading text-[1.7rem] font-semibold leading-tight">
                       {therapy.name}
                     </h3>

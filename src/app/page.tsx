@@ -1,3 +1,4 @@
+import { catalogPackages, featuredCatalogTherapies } from "@/lib/catalog";
 ﻿import Hero from "@/components/home/Hero";
 import FeaturedTreatments from "@/components/home/FeaturedTreatments";
 import TherapyShowcase from "@/components/home/TherapyShowcase";
@@ -7,13 +8,14 @@ import { homeDescription, homeTitle, pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata("/", homeTitle, homeDescription);
 
-export default function Home() {
+export default async function Home() {
+  const [therapies, packages] = await Promise.all([featuredCatalogTherapies(), catalogPackages()]);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Hero />
-      <FeaturedTreatments />
-      <TherapyShowcase />
-      <SpaPackages />
+      <FeaturedTreatments therapies={therapies} />
+      {therapies.length > 0 && <TherapyShowcase therapies={therapies} />}
+      <SpaPackages packages={packages} />
       <ContactSection />
     </div>
   );

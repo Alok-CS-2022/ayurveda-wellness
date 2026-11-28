@@ -9,7 +9,12 @@
     "lint": "eslint",
     "test": "node --test --test-isolation=none tests/contact-seo.test.mjs",
     "test:frontend": "node --test --test-isolation=none tests/frontend.http.mjs",
-    "test:browser": "node tests/frontend.browser.mjs"
+    "test:browser": "node tests/frontend.browser.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db.ts migrate",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/db.ts seed",
+    "test:db": "node --conditions=react-server --test --test-isolation=none tests/database.test.mjs",
+    "test:db:integration": "node --env-file-if-exists=.env.local --conditions=react-server --test --test-isolation=none tests/database.integration.mjs",
+    "test:db:http": "node --test --test-isolation=none tests/catalog.database.http.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
@@ -17,12 +22,15 @@
     "lucide-react": "^1.78.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

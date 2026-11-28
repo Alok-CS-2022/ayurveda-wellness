@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Leaf } from "lucide-react";
 import { pageMetadata } from "@/lib/site-metadata";
-import { featuredTherapies } from "@/data/therapies";
+import { catalogTherapy } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -12,19 +12,11 @@ type PageProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-function findTreatment(slug: string) {
-  return featuredTherapies.find((t) => t.slug === slug);
-}
-
-export function generateStaticParams() {
-  return featuredTherapies.map((t) => ({ slug: t.slug }));
-}
-
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const treatment = findTreatment(slug);
+  const treatment = await catalogTherapy(slug);
 
   if (!treatment) {
     return { title: "Treatment not found" };
@@ -39,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function TreatmentPage({ params }: PageProps) {
   const { slug } = await params;
-  const treatment = findTreatment(slug);
+  const treatment = await catalogTherapy(slug);
 
   if (!treatment) {
     notFound();

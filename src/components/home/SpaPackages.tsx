@@ -1,6 +1,7 @@
+import type { TreatmentPackage } from "@/types/services";
 ﻿import PackageCards from "@/components/services/PackageCards";
 
-export default function SpaPackages() {
+export default function SpaPackages({ packages }: { packages: readonly TreatmentPackage[] }) {
   return (
     <section
       aria-labelledby="spa-packages-heading"
@@ -27,7 +28,7 @@ export default function SpaPackages() {
           </p>
         </div>
 
-        <PackageCards context="home" />
+        <PackageCards context="home" packages={packages} />
       </div>
     </section>
   );

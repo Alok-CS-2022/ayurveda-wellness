@@ -1,4 +1,4 @@
-import { packageRecords } from "@/data/packages";
+import { packageRecords } from "./packages.ts";
 import type { TherapyCatalogEntry, TherapyCategory, TherapyDetail } from "@/types/services";
 
 // Confirm the supplied prices and catalog wording with the clinic before launch.

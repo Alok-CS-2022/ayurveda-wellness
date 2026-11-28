@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
-import { packages } from "@/data/packages";
+import type { TreatmentPackage } from "@/types/services";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-export default function PackageCards({ context }: { context: "home" | "catalog" }) {
+export default function PackageCards({ context, packages }: { context: "home" | "catalog"; packages: readonly TreatmentPackage[] }) {
   const isHome = context === "home";
   const Heading = isHome ? "h3" : "h2";
 

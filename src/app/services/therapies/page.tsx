@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { ArrowLeft, Leaf } from "lucide-react";
-import { therapyCategories } from "@/data/therapies";
+import { catalogTherapyCategories } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata(
@@ -12,7 +12,8 @@ export const metadata = pageMetadata(
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-export default function TherapiesPage() {
+export default async function TherapiesPage() {
+  const therapyCategories = await catalogTherapyCategories();
   return (
     <div className="bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">

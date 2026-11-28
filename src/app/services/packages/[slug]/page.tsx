@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Leaf } from "lucide-react";
 import { pageMetadata } from "@/lib/site-metadata";
-import { packages } from "@/data/packages";
+import { catalogPackage } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -12,19 +12,11 @@ type PageProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-function findOffering(slug: string) {
-  return packages.find((o) => o.slug === slug);
-}
-
-export function generateStaticParams() {
-  return packages.map((o) => ({ slug: o.slug }));
-}
-
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const offering = findOffering(slug);
+  const offering = await catalogPackage(slug);
 
   if (!offering) {
     return { title: "Not found" };
@@ -39,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PackagePage({ params }: PageProps) {
   const { slug } = await params;
-  const offering = findOffering(slug);
+  const offering = await catalogPackage(slug);
 
   if (!offering) {
     notFound();

@@ -1,3 +1,4 @@
+import { catalogPackages } from "@/lib/catalog";
 ﻿import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import PackageCards from "@/components/services/PackageCards";
@@ -12,7 +13,8 @@ export const metadata = pageMetadata(
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-export default function PackagesPage() {
+export default async function PackagesPage() {
+  const packages = await catalogPackages();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
@@ -44,7 +46,7 @@ export default function PackagesPage() {
           </p>
         </header>
 
-        <PackageCards context="catalog" />
+        <PackageCards context="catalog" packages={packages} />
       </div>
     </div>
   );

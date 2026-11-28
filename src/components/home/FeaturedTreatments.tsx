@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FeaturedVideo from "@/components/home/FeaturedVideo";
-import { featuredTherapies } from "@/data/therapies";
+import type { TherapyDetail } from "@/types/services";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-export default function FeaturedTreatments() {
+export default function FeaturedTreatments({ therapies }: { therapies: readonly TherapyDetail[] }) {
   return (
     <section
       aria-labelledby="featured-treatments-heading"
@@ -40,7 +40,7 @@ export default function FeaturedTreatments() {
             </p>
 
             <ul className="mt-10 border-t border-border">
-              {featuredTherapies.map((t) => (
+              {therapies.map((t) => (
                 <li key={t.slug} className="border-b border-border">
                   <Link
                     href={`/services/therapies/${t.slug}`}
