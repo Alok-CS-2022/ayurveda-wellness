@@ -12,7 +12,7 @@ export default function FeaturedTreatments({ therapies }: { therapies: readonly 
       aria-labelledby="featured-treatments-heading"
       className="bg-background text-foreground"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[42fr_58fr] lg:gap-20">
           {/* Media: sticky on desktop only. top offset clears the 72px navbar plus breathing room. */}
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">

@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Leaf } from "lucide-react";
 import { pageMetadata } from "@/lib/site-metadata";
@@ -37,9 +38,11 @@ export default async function PackagePage({ params }: PageProps) {
     notFound();
   }
 
+  const whatsappUrl = getWhatsAppUrl("Namaste! I would like to inquire about this package: " + offering.name + ".");
+
   return (
     <div className="bg-background text-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 sm:py-14 lg:px-10">
         <Link
           href="/services/packages"
           className={`inline-flex items-center gap-2 rounded-sm font-body text-sm font-semibold text-primary transition-opacity hover:opacity-80 ${focusRing}`}
@@ -48,7 +51,7 @@ export default async function PackagePage({ params }: PageProps) {
           Back to Packages
         </Link>
 
-        <article className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[3fr_2fr] lg:gap-20">
+        <article className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-[3fr_2fr] lg:gap-12">
           <header className="min-w-0">
             <p className="flex items-center gap-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <span aria-hidden="true" className="h-px w-10 bg-accent" />
@@ -66,12 +69,16 @@ export default async function PackagePage({ params }: PageProps) {
             <p className="mt-8 max-w-xl font-body text-base leading-relaxed">
               {offering.summary}
             </p>
-            <Link
-              href="/#contact"
-              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              Inquire about this package
-            </Link>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                Inquire about this package on WhatsApp
+              </a>
+            )}
           </header>
 
           <aside

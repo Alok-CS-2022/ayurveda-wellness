@@ -9,7 +9,13 @@ test("WhatsApp requires explicit international formatting and confirmation", () 
     assert.equal(normalizeWhatsAppNumber(invalid), null, invalid);
     assert.equal(getWhatsAppUrl("Test", { number: invalid, confirmed: true }), null);
   }
-  assert.equal(getWhatsAppUrl(), null);
+  assert.equal(
+    getWhatsAppUrl(),
+    "https://wa.me/9779825911891?text=" +
+      encodeURIComponent(
+        "Namaste! I would like to inquire about treatments at Kanchan Ayurvedic Upachar Kendra.",
+      ),
+  );
   assert.equal(getWhatsAppUrl("Test", { number: formatted, confirmed: false }), null);
   assert.equal(getWhatsAppUrl("A & B", { number: formatted, confirmed: true }),
     "https://wa.me/12025550100?text=A%20%26%20B");

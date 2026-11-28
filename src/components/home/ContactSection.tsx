@@ -1,6 +1,7 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowUpRight, Leaf, MapPin, MessageCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+
 
 const whatsappUrl = getWhatsAppUrl();
 
@@ -18,8 +19,8 @@ export default function ContactSection() {
       aria-labelledby="contact-heading"
       className="bg-surface text-foreground"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
           <div>
             <p className="flex items-center gap-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <span
@@ -110,6 +111,16 @@ export default function ContactSection() {
                     Bhaktapur, Nepal
                   </address>
                 </div>
+              </div>
+
+              <div className="mt-7 overflow-hidden rounded-md border border-border bg-surface">
+                <iframe
+                  title="Map of the Naya Thimi, Bhaktapur area (clinic pin not yet verified)"
+                  src="https://www.google.com/maps?q=Naya%20Thimi%2C%20Bhaktapur%2C%20Nepal&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-56 w-full"
+                />
               </div>
 
               <a

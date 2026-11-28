@@ -10,7 +10,7 @@ export default function PackageCards({ context, packages }: { context: "home" | 
   const Heading = isHome ? "h3" : "h2";
 
   return (
-    <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+    <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {packages.map((pkg) => (
         <li key={pkg.slug} className="min-w-0">
           <Link

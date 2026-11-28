@@ -7,7 +7,7 @@ export default function SpaPackages({ packages }: { packages: readonly Treatment
       aria-labelledby="spa-packages-heading"
       className="bg-background text-foreground"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
         <div className="max-w-2xl">
           <p className="flex items-center gap-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             <span aria-hidden="true" className="h-px w-10 bg-accent" />

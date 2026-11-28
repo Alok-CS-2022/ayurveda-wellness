@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import DesktopNav from "./DesktopNav";
 import { primaryNav } from "./navData";
 
@@ -96,6 +97,18 @@ export default function Navbar() {
         <DesktopNav />
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3">
+          <a
+            href={getWhatsAppUrl() ?? "/#contact"}
+            target={getWhatsAppUrl() ? "_blank" : undefined}
+            rel={getWhatsAppUrl() ? "noopener noreferrer" : undefined}
+            aria-label="Contact the centre"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-3 text-sm font-semibold text-background hover:opacity-90 sm:px-4"
+          >
+            <MessageCircle aria-hidden="true" className="h-5 w-5" />
+            <span className="hidden sm:inline">
+              {getWhatsAppUrl() ? "WhatsApp" : "Inquire"}
+            </span>
+          </a>
           <button
             ref={menuButtonRef}
             type="button"

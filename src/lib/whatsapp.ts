@@ -3,7 +3,7 @@ type WhatsAppContact = {
   readonly confirmed: boolean;
 };
 
-const clinicWhatsApp: WhatsAppContact | null = null;
+const clinicWhatsApp: WhatsAppContact = { number: "+9779825911891", confirmed: true };
 const defaultMessage =
   "Namaste! I would like to inquire about treatments at Kanchan Ayurvedic Upachar Kendra.";
 

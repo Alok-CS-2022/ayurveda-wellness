@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef } from "react";
 import Link from "next/link";
@@ -82,7 +82,7 @@ export default function TherapyShowcase({ therapies }: { therapies: readonly The
   return (
     <section
       aria-labelledby="therapy-showcase-heading"
-      className="overflow-hidden border-y border-primary/10 bg-[#EEEDE5] py-20 text-primary sm:py-24"
+      className="overflow-hidden border-y border-primary/10 bg-[#EEEDE5] py-12 text-primary sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
