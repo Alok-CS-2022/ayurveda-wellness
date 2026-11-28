@@ -17,7 +17,7 @@ export default async function AdminPage() {
         {access.status === "anonymous" && (
           <>
             <p className="mt-3 text-muted">Sign in with your authorized clinic staff account.</p>
-            <a href="/auth/login" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-background">
+            <a href="/admin/login" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-background">
               Sign in
             </a>
           </>
@@ -25,7 +25,7 @@ export default async function AdminPage() {
         {access.status === "forbidden" && (
           <>
             <p className="mt-3 text-muted">This identity does not have staff access.</p>
-            <a href="/auth/logout" className="mt-4 inline-flex min-h-11 items-center underline">Sign out</a>
+            <a href="/admin/login" className="mt-4 inline-flex min-h-11 items-center underline">Sign out</a>
           </>
         )}
         {access.status === "unavailable" && <p className="mt-3 text-muted">Staff sign-in is currently unavailable.</p>}

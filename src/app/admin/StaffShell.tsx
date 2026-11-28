@@ -11,7 +11,11 @@ export default function StaffShell({ name, children }: { name: string; children:
           <Link href="/admin" className="flex min-h-11 items-center underline">Therapy dashboard</Link>
           <Link href="/admin/packages" className="flex min-h-11 items-center underline">Packages</Link>
           <Link href="/admin/audit" className="flex min-h-11 items-center underline">Audit history</Link>
-          <a href="/auth/logout" referrerPolicy="same-origin" className="flex min-h-11 items-center underline">Sign out</a>
+          <form action="/admin/logout" method="post">
+            <button type="submit" className="flex min-h-11 items-center underline">
+              Sign out
+            </button>
+          </form>
         </nav>
       </aside>
       <div className="min-w-0">{children}</div>
