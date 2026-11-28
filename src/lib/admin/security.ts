@@ -22,7 +22,7 @@ export function authSettings(env: NodeJS.ProcessEnv = process.env): AuthSettings
 
   if (!domain || !/^[a-z0-9.-]+$/i.test(domain) || !domain.includes(".") ||
       !clientId || !clientSecret || !secret || !/^[a-f0-9]{64}$/i.test(secret) ||
-      !subjects?.length || subjects.some((subject) => !/^[^\s,]{1,255}$/.test(subject))) return null;
+      subjects?.length !== 1 || subjects.some((subject) => !/^[^\s,]{1,255}$/.test(subject))) return null;
 
   try {
     const base = new URL(env.APP_BASE_URL ?? "");

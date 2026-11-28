@@ -28,6 +28,7 @@ test("staff configuration and managed session authorization fail closed", async 
   assert.equal(authSettings({ ...fixture, APP_BASE_URL: "http://clinic.example.org" }), null);
   assert.equal(authSettings({ ...fixture, AUTH0_DOMAIN: "identity.example.org/path" }), null);
   assert.equal(authSettings({ ...fixture, ADMIN_AUTH0_SUBJECTS: "" }), null);
+  assert.equal(authSettings({ ...fixture, ADMIN_AUTH0_SUBJECTS: "oidc|first,oidc|second" }), null);
   const settings = authSettings(fixture);
   assert.equal((await resolveStaff(null, async () => { throw Error("must not read session"); })).status, "unavailable");
   assert.equal((await resolveStaff(settings, async () => { throw Error("broken session"); })).status, "unavailable");
