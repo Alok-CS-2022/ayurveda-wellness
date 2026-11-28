@@ -21,13 +21,14 @@ test("production routes expose distinct metadata, headings and working inquiry l
     assert.match(html, /<meta name="twitter:card"/, path);
     assert.equal((html.match(/<main\b/g) ?? []).length, 1, path);
     assert.equal((body(html).match(/<h1\b/g) ?? []).length, 1, path);
-    assert.doesNotMatch(html, /href="https:\/\/wa\.me\//, path);
+    assert.match(html, /href="https:\/\/wa\.me\/9779825911891\?text=/, path);
     const service = details.find(([url]) => url === path);
     if (service) {
       const [, name, price] = service;
       assert.ok(body(html).includes(name.replaceAll("&", "&amp;")), path);
       assert.deepEqual(prices(body(html)), [price], path);
-      assert.match(body(html), /href="\/#contact"[^>]*>Inquire about this (therapy|package)/, path);
+      assert.match(body(html), /Inquire about this (therapy|package) on WhatsApp/, path);
+      assert.match(body(html), /href="https:\/\/wa\.me\/9779825911891\?text=/, path);
     }
   }
   assert.equal(titles.size, published.length);

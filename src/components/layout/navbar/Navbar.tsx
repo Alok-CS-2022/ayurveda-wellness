@@ -70,7 +70,7 @@ export default function Navbar() {
       }}
       className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 sm:gap-6 sm:px-8 lg:h-[4.5rem] lg:px-10">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-8 lg:h-[4.5rem] lg:px-10">
         <Link
           href="/"
           aria-label="Kanchan Ayurvedic Upachar Kendra, home"
