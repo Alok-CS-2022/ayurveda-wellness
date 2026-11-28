@@ -6,7 +6,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 const whatsappUrl = getWhatsAppUrl();
 
 const localityMapUrl =
-  "https://www.google.com/maps/search/?api=1&query=Naya%20Thimi%2C%20Bhaktapur%2C%20Nepal";
+  "https://maps.app.goo.gl/aiWgRWV6KrPijn3g9";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
@@ -113,23 +113,13 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-7 overflow-hidden rounded-md border border-border bg-surface">
-                <iframe
-                  title="Map of the Naya Thimi, Bhaktapur area (clinic pin not yet verified)"
-                  src="https://www.google.com/maps?q=Naya%20Thimi%2C%20Bhaktapur%2C%20Nepal&output=embed"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-56 w-full"
-                />
-              </div>
-
               <a
                 href={localityMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-9 inline-flex items-center gap-2 rounded-sm font-body text-sm font-semibold text-primary underline decoration-accent underline-offset-4 transition-opacity hover:opacity-75 ${focusRing}`}
               >
-                View Naya Thimi on Google Maps
+                Open Clinic Location on Google Maps
                 <ArrowUpRight
                   aria-hidden="true"
                   className="h-4 w-4"
@@ -140,10 +130,20 @@ export default function ContactSection() {
               </a>
 
               <p className="mt-4 font-body text-xs leading-relaxed text-foreground/70">
-                This map search shows the general area. The clinic&apos;s exact entrance has not been confirmed.
+                View the clinic listing on Google Maps for directions.
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-xl border border-border bg-background shadow-sm">
+          <iframe
+            title="Kanchan Ayurvedic Upachar Kendra location on Google Maps"
+            src="https://www.google.com/maps?q=27.6725018%2C85.3878049&z=17&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[320px] w-full sm:h-[400px] lg:h-[460px]"
+          />
         </div>
       </div>
     </section>
