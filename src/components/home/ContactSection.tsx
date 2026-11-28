@@ -4,7 +4,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 const whatsappUrl = getWhatsAppUrl();
 
-const mapUrl =
+const localityMapUrl =
   "https://www.google.com/maps/search/?api=1&query=Naya%20Thimi%2C%20Bhaktapur%2C%20Nepal";
 
 const focusRing =
@@ -14,6 +14,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
+      tabIndex={-1}
       aria-labelledby="contact-heading"
       className="bg-surface text-foreground"
     >
@@ -32,14 +33,18 @@ export default function ContactSection() {
               id="contact-heading"
               className="mt-5 max-w-xl font-heading text-4xl font-medium leading-tight text-primary sm:text-5xl lg:text-6xl"
             >
-              Your Wellness Journey Begins Here
+              Contact &amp; Location
             </h2>
 
             <p className="mt-6 max-w-lg font-body text-base leading-relaxed">
-              Have a question about our Ayurvedic treatments or
-              treatment plans? Connect with Kanchan Ayurvedic
-              Upachar Kendra to learn more before your visit.
+              For questions about treatments or plans, see the clinic&apos;s location below.
             </p>
+
+            {!whatsappUrl && (
+              <p className="mt-4 max-w-lg text-sm text-muted">
+                Online inquiries are currently unavailable.
+              </p>
+            )}
 
             <div className="mt-9 flex flex-wrap gap-4">
               {whatsappUrl ? (
@@ -58,11 +63,7 @@ export default function ContactSection() {
                     (opens in a new tab)
                   </span>
                 </a>
-              ) : (
-                <span className="inline-flex min-h-12 items-center rounded-full bg-primary/50 px-7 font-body text-sm font-semibold text-background">
-                  WhatsApp unavailable
-                </span>
-              )}
+              ) : null}
 
               <Link
                 href="/services/therapies"
@@ -85,8 +86,8 @@ export default function ContactSection() {
                 className="pointer-events-none absolute right-5 top-5 h-16 w-16 rotate-12 text-accent/30"
               />
 
-              <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                Find Our Centre
+              <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
+                Visit the Area
               </p>
 
               <h3 className="mt-5 max-w-xs font-heading text-3xl font-semibold leading-tight text-primary sm:text-4xl">
@@ -112,7 +113,7 @@ export default function ContactSection() {
               </div>
 
               <a
-                href={mapUrl}
+                href={localityMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-9 inline-flex items-center gap-2 rounded-sm font-body text-sm font-semibold text-primary underline decoration-accent underline-offset-4 transition-opacity hover:opacity-75 ${focusRing}`}
@@ -128,8 +129,7 @@ export default function ContactSection() {
               </a>
 
               <p className="mt-4 font-body text-xs leading-relaxed text-foreground/70">
-                Map shows the general area, not a verified
-                pin for the centre.
+                This map search shows the general area. The clinic&apos;s exact entrance has not been confirmed.
               </p>
             </div>
           </div>

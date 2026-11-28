@@ -2,27 +2,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Leaf } from "lucide-react";
-
-type Treatment = {
-  readonly slug: string;
-  readonly name: string;
-  readonly price: string;
-};
-
-// Names and prices taken from the client's supplied price list (NPR).
-// Reconfirm with the client before publication.
-const treatments: readonly Treatment[] = [
-  { slug: "ayurvedic-massage", name: "Ayurvedic Massage", price: "Rs. 1,200" },
-  {
-    slug: "ayurvedic-massage-herbal-steam",
-    name: "Ayurvedic Massage + Herbal Steam",
-    price: "Rs. 1,500",
-  },
-  { slug: "potli-massage-therapy", name: "Potli Massage Therapy", price: "Rs. 2,000" },
-  { slug: "ayurvedic-facial", name: "Ayurvedic Facial", price: "Rs. 1,500" },
-  { slug: "acupuncture", name: "Acupuncture", price: "Rs. 500" },
-  { slug: "detox-foot-spa", name: "Detox Foot Spa", price: "Rs. 300" },
-];
+import { pageMetadata } from "@/lib/site-metadata";
+import { featuredTherapies } from "@/data/therapies";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -31,12 +12,12 @@ type PageProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-function findTreatment(slug: string): Treatment | undefined {
-  return treatments.find((t) => t.slug === slug);
+function findTreatment(slug: string) {
+  return featuredTherapies.find((t) => t.slug === slug);
 }
 
 export function generateStaticParams() {
-  return treatments.map((t) => ({ slug: t.slug }));
+  return featuredTherapies.map((t) => ({ slug: t.slug }));
 }
 
 export const dynamicParams = false;
@@ -46,13 +27,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const treatment = findTreatment(slug);
 
   if (!treatment) {
-    return { title: "Treatment not found | Kanchan Ayurvedic Upachar Kendra" };
+    return { title: "Treatment not found" };
   }
 
-  return {
-    title: `${treatment.name} | Kanchan Ayurvedic Upachar Kendra`,
-    description: `${treatment.name} at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${treatment.price}.`,
-  };
+  return pageMetadata(
+    `/services/therapies/${treatment.slug}`,
+    treatment.name,
+    `${treatment.name} at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${treatment.price}.`,
+  );
 }
 
 export default async function TreatmentPage({ params }: PageProps) {
@@ -64,7 +46,7 @@ export default async function TreatmentPage({ params }: PageProps) {
   }
 
   return (
-    <main className="bg-background text-foreground">
+    <div className="bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <Link
           href="/services/therapies"
@@ -94,6 +76,12 @@ export default async function TreatmentPage({ params }: PageProps) {
               {treatment.name} on inquiry. Please get in touch with the centre
               to ask about this treatment.
             </p>
+            <Link
+              href="/#contact"
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              Inquire about this therapy
+            </Link>
           </header>
 
           <aside
@@ -116,13 +104,12 @@ export default async function TreatmentPage({ params }: PageProps) {
                 {treatment.price}
               </p>
               <p className="mt-6 border-t border-border pt-5 font-body text-sm opacity-80">
-                Prices are taken from the client&apos;s supplied price list and
-                require confirmation before publication.
+                Please confirm current prices with the centre.
               </p>
             </div>
           </aside>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

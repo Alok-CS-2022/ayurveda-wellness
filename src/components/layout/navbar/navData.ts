@@ -16,21 +16,7 @@ export type NavDropdown = {
   readonly items: readonly NavLink[];
 };
 
-/** Identifiers for non-route actions. The Navbar component maps these to handlers. */
-export type NavActionId = "search";
-
-export type NavAction = {
-  readonly type: "action";
-  readonly id: NavActionId;
-  readonly label: string;
-  readonly ariaLabel: string;
-};
-
 export type NavItem = NavLink | NavDropdown;
-
-export type NavCta = NavLink & {
-  readonly variant: "primary";
-};
 
 export const servicesDropdown: NavDropdown = {
   type: "dropdown",
@@ -43,39 +29,11 @@ export const servicesDropdown: NavDropdown = {
   ],
 };
 
-export const moreDropdown: NavDropdown = {
-  type: "dropdown",
-  id: "more",
-  label: "More",
-  ariaLabel: "More menu",
-  items: [
-    { type: "link", label: "Reviews", href: "/#reviews" },
-    { type: "link", label: "Blog", href: "/blog" },
-    { type: "link", label: "Contact Us", href: "/contact" },
-    { type: "link", label: "Customer Support", href: "/support" },
-  ],
-};
-
 /** Primary navigation, in display order. Links and dropdowns only. */
 export const primaryNav: readonly NavItem[] = [
   { type: "link", label: "Home", href: "/" },
   servicesDropdown,
   { type: "link", label: "Membership", href: "/membership" },
   { type: "link", label: "About Us", href: "/about" },
-  moreDropdown,
+  { type: "link", label: "Contact Us", href: "/#contact" },
 ];
-
-/** Non-route actions. Search opens a UI control rather than navigating. */
-export const navActions: readonly NavAction[] = [
-  {
-    type: "action",
-    id: "search",
-    label: "Search",
-    ariaLabel: "Open search",
-  },
-];
-
-
-
-
-

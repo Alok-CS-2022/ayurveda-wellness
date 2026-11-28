@@ -1,29 +1,28 @@
-﻿/**
- * Temporary WhatsApp configuration.
- *
- * Replace null with the client's confirmed number when ready.
- * Future phase: load this value from an admin-managed backend.
- *
- * Format: country code + phone number, digits only.
- * Example format: 9825911891
- */
-export const whatsappConfig = {
-  phoneNumber: "9825911891" as string | null,
-  defaultMessage:
-    "Namaste! I would like to inquire about treatments at Kanchan Ayurvedic Upachar Kendra.",
+type WhatsAppContact = {
+  readonly number: string;
+  readonly confirmed: boolean;
 };
 
-export function getWhatsAppUrl(
-  message: string = whatsappConfig.defaultMessage
-): string | null {
-  const number = whatsappConfig.phoneNumber;
+const clinicWhatsApp: WhatsAppContact | null = null;
+const defaultMessage =
+  "Namaste! I would like to inquire about treatments at Kanchan Ayurvedic Upachar Kendra.";
 
-  if (!number) return null;
+export function normalizeWhatsAppNumber(value: string): string | null {
+  const international = value.trim();
+  // Require an explicit country code and accept only digits and formatting separators.
+  if (!/^\+[1-9]\d*(?:[ -]\d+)*$/.test(international)) return null;
 
-  const digits = number.replace(/\D/g, "");
-
-  if (!/^\d{10,15}$/.test(digits)) return null;
-
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  const digits = international.slice(1).replace(/[ -]/g, "");
+  return /^\d{8,15}$/.test(digits) ? digits : null;
 }
 
+export function getWhatsAppUrl(
+  message = defaultMessage,
+  contact: WhatsAppContact | null = clinicWhatsApp,
+): string | null {
+  // A well-formed number does not establish that the clinic owns it.
+  if (!contact?.confirmed) return null;
+
+  const digits = normalizeWhatsAppNumber(contact.number);
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
+}

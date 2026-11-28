@@ -4,24 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import DesktopNav from "./DesktopNav";
-import { navActions, servicesDropdown } from "./navData";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { primaryNav } from "./navData";
 
-const searchAction = navActions.find((action) => action.id === "search");
-const whatsappUrl = getWhatsAppUrl();
-
-const mobileLinks = [
-  { label: "Home", href: "/" },
-  ...servicesDropdown.items,
-];
+const mobileLinks = primaryNav.flatMap((item) =>
+  item.type === "dropdown" ? item.items : [item],
+);
 
 const iconButton =
-  "inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors enabled:hover:bg-surface enabled:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-40";
-
-const ctaClass =
-  "inline-flex h-9 items-center justify-center gap-2 rounded-full bg-primary px-4 font-body text-[0.8125rem] font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary lg:h-10 lg:px-5";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors enabled:hover:bg-surface enabled:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-40";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -51,10 +43,17 @@ export default function Navbar() {
       }
     }
 
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function handleBreakpoint(event: MediaQueryListEvent) {
+      if (event.matches) setMenuOpen(false);
+    }
+
+    desktop.addEventListener("change", handleBreakpoint);
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
+      desktop.removeEventListener("change", handleBreakpoint);
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
     };
@@ -63,6 +62,11 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setMenuOpen(false);
+        }
+      }}
       className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 sm:gap-6 sm:px-8 lg:h-[4.5rem] lg:px-10">
@@ -93,42 +97,6 @@ export default function Navbar() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3">
           <button
-            type="button"
-            disabled
-            aria-label={searchAction?.ariaLabel ?? "Open search"}
-            className={`${iconButton} hidden lg:inline-flex`}
-          >
-            <Search
-              aria-hidden="true"
-              className="h-[1.125rem] w-[1.125rem]"
-              strokeWidth={1.75}
-            />
-          </button>
-
-          {whatsappUrl ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Inquire on WhatsApp, opens in a new tab"
-              className={`${ctaClass} hidden sm:inline-flex`}
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              title="WhatsApp contact number awaiting confirmation"
-              className={`${ctaClass} hidden cursor-not-allowed opacity-50 sm:inline-flex`}
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </button>
-          )}
-
-          <button
             ref={menuButtonRef}
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -150,7 +118,7 @@ export default function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-5 pb-6 pt-3 sm:px-8 lg:hidden"
+          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-5 pb-6 pt-3 sm:px-8 lg:hidden"
         >
           <ul className="mx-auto flex max-w-7xl flex-col">
             {mobileLinks.map((item, index) => {
@@ -175,26 +143,6 @@ export default function Navbar() {
               );
             })}
           </ul>
-
-          <div className="mx-auto mt-6 max-w-7xl">
-            {whatsappUrl ? (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
-                className={`${ctaClass} w-full sm:w-auto`}
-              >
-                <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                Inquire on WhatsApp
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ) : (
-              <span className="font-body text-sm text-foreground/70">
-                WhatsApp inquiries are currently unavailable.
-              </span>
-            )}
-          </div>
         </nav>
       )}
     </header>

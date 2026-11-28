@@ -1,5 +1,4 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -9,16 +8,12 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Get to know Kanchan Ayurvedic Upachar Kendra, an Ayurvedic wellness centre in Naya Thimi, Bhaktapur, Nepal.",
-};
-
-const whatsappUrl = getWhatsAppUrl(
-  "Namaste! I would like to learn more about Kanchan Ayurvedic Upachar Kendra and its treatments."
+export const metadata = pageMetadata(
+  "/about",
+  "About Us",
+  "Get to know Kanchan Ayurvedic Upachar Kendra, an Ayurvedic wellness centre in Naya Thimi, Bhaktapur, Nepal.",
 );
 
 const offerings = [
@@ -44,7 +39,7 @@ const offerings = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <section className="relative overflow-hidden border-b border-primary/10">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20 lg:px-10">
           <div>
@@ -83,18 +78,13 @@ export default function AboutPage() {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
 
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-primary/30 px-7 font-body text-sm font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                >
-                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                  Contact Us
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              )}
+              <Link
+                href="/#contact"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-primary/30 px-7 font-body text-sm font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                Contact Us
+              </Link>
             </div>
           </div>
 
@@ -111,7 +101,7 @@ export default function AboutPage() {
                 />
               </div>
 
-              <p className="mt-8 font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              <p className="mt-8 font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
                 Kanchan Ayurvedic Upachar Kendra
               </p>
 
@@ -182,7 +172,7 @@ export default function AboutPage() {
       <section className="border-t border-primary/10 bg-background px-6 py-12 text-foreground sm:px-8 sm:py-14">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
               Visit or Connect
             </p>
             <h2 className="mt-4 max-w-xl font-heading text-4xl font-medium leading-tight sm:text-5xl" >
@@ -193,21 +183,16 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-full bg-primary px-7 font-body text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              <MessageCircle aria-hidden="true" className="h-5 w-5" />
-              Inquire on WhatsApp
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          )}
+          <Link
+            href="/#contact"
+            className="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-full bg-primary px-7 font-body text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <MessageCircle aria-hidden="true" className="h-5 w-5" />
+            Contact &amp; Location
+          </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

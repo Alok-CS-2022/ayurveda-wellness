@@ -1,9 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
-
-const whatsappUrl = getWhatsAppUrl();
+import { MapPin } from "lucide-react";
 
 const links = [
   { label: "Home", href: "/" },
@@ -54,7 +51,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <h2 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-background">
               Explore
             </h2>
             <nav aria-label="Footer navigation" className="mt-6">
@@ -74,7 +71,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <h2 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-background">
               Visit & Connect
             </h2>
 
@@ -90,24 +87,6 @@ export default function Footer() {
                 Bhaktapur, Nepal
               </span>
             </p>
-
-            {whatsappUrl ? (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-6 inline-flex items-center gap-2 rounded-sm font-body text-sm font-semibold text-background transition-colors hover:text-accent ${focusRing}`}
-              >
-                <MessageCircle aria-hidden="true" className="h-5 w-5" />
-                Inquire on WhatsApp
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ) : (
-              <p className="mt-6 font-body text-sm text-background/65">
-                WhatsApp inquiries are currently unavailable.
-              </p>
-            )}
           </div>
         </div>
 

@@ -2,47 +2,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Leaf } from "lucide-react";
-
-type Offering = {
-  readonly slug: string;
-  readonly name: string;
-  readonly type: "Package" | "Combination";
-  readonly duration: string;
-  readonly price: string;
-  readonly summary: string;
-};
-
-// Names, durations and prices taken from the client's supplied price list (NPR).
-// Reconfirm with the client before publication.
-const offerings: readonly Offering[] = [
-  {
-    slug: "shiro-dhara-seven-day",
-    name: "Shiro-Dhara",
-    type: "Package",
-    duration: "7 days",
-    price: "Rs. 8,500",
-    summary:
-      "Shiro-Dhara is offered at our centre as a seven-day package. The centre can share more details about how it is arranged on inquiry.",
-  },
-  {
-    slug: "matra-basti-one-week",
-    name: "Matra Basti",
-    type: "Package",
-    duration: "One week",
-    price: "Rs. 7,500",
-    summary:
-      "Matra Basti is offered at our centre as a one-week package. The centre can share more details about how it is arranged on inquiry.",
-  },
-  {
-    slug: "ayurvedic-massage-sauna-steam",
-    name: "Ayurvedic Massage + Sauna/Steam",
-    type: "Combination",
-    duration: "Not specified",
-    price: "Rs. 1,700",
-    summary:
-      "Ayurvedic massage combined with sauna or steam, offered as a single combination treatment. The centre can share more details on inquiry.",
-  },
-];
+import { pageMetadata } from "@/lib/site-metadata";
+import { packages } from "@/data/packages";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -51,12 +12,12 @@ type PageProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-function findOffering(slug: string): Offering | undefined {
-  return offerings.find((o) => o.slug === slug);
+function findOffering(slug: string) {
+  return packages.find((o) => o.slug === slug);
 }
 
 export function generateStaticParams() {
-  return offerings.map((o) => ({ slug: o.slug }));
+  return packages.map((o) => ({ slug: o.slug }));
 }
 
 export const dynamicParams = false;
@@ -66,13 +27,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const offering = findOffering(slug);
 
   if (!offering) {
-    return { title: "Not found | Kanchan Ayurvedic Upachar Kendra" };
+    return { title: "Not found" };
   }
 
-  return {
-    title: `${offering.name} | Kanchan Ayurvedic Upachar Kendra`,
-    description: `${offering.name} (${offering.type}) at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${offering.price}.`,
-  };
+  return pageMetadata(
+    `/services/packages/${offering.slug}`,
+    offering.name,
+    `${offering.name} (${offering.type}) at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${offering.price}.`,
+  );
 }
 
 export default async function PackagePage({ params }: PageProps) {
@@ -84,14 +46,14 @@ export default async function PackagePage({ params }: PageProps) {
   }
 
   return (
-    <main className="bg-background text-foreground">
+    <div className="bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <Link
-          href="/"
+          href="/services/packages"
           className={`inline-flex items-center gap-2 rounded-sm font-body text-sm font-semibold text-primary transition-opacity hover:opacity-80 ${focusRing}`}
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-          Back to Home
+          Back to Packages
         </Link>
 
         <article className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[3fr_2fr] lg:gap-20">
@@ -112,6 +74,12 @@ export default async function PackagePage({ params }: PageProps) {
             <p className="mt-8 max-w-xl font-body text-base leading-relaxed">
               {offering.summary}
             </p>
+            <Link
+              href="/#contact"
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              Inquire about this package
+            </Link>
           </header>
 
           <aside
@@ -149,13 +117,12 @@ export default async function PackagePage({ params }: PageProps) {
               </dl>
 
               <p className="mt-6 border-t border-border pt-5 font-body text-sm opacity-80">
-                Prices are taken from the client&apos;s supplied price list and
-                require confirmation before publication.
+                Please confirm current prices with the centre.
               </p>
             </div>
           </aside>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

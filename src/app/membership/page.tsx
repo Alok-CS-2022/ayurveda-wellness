@@ -1,5 +1,4 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,16 +6,12 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Membership | Kanchan Ayurvedic Upachar Kendra",
-  description:
-    "Inquire about membership at Kanchan Ayurvedic Upachar Kendra in Naya Thimi, Bhaktapur, Nepal.",
-};
-
-const whatsappUrl = getWhatsAppUrl(
-  "Namaste! I would like to know whether membership options are available at Kanchan Ayurvedic Upachar Kendra. Could you please share the details?"
+export const metadata = pageMetadata(
+  "/membership",
+  "Membership",
+  "Inquire about membership at Kanchan Ayurvedic Upachar Kendra in Naya Thimi, Bhaktapur, Nepal.",
 );
 
 const focusRing =
@@ -45,7 +40,7 @@ const questions = [
 
 export default function MembershipPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <section className="relative overflow-hidden border-b border-border">
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16 lg:px-10">
           <Link
@@ -78,32 +73,17 @@ export default function MembershipPage() {
               </p>
 
               <p className="mt-4 max-w-lg font-body text-sm leading-relaxed text-foreground/75">
-                Membership plans, benefits, and pricing have not yet
-                been confirmed for this website.
+                Contact the centre to ask about membership options and pricing.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
-                {whatsappUrl ? (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 font-body text-sm font-semibold text-background transition-opacity hover:opacity-90 ${focusRing}`}
-                  >
-                    <MessageCircle
-                      aria-hidden="true"
-                      className="h-5 w-5"
-                    />
-                    Ask About Membership
-                    <span className="sr-only">
-                      (opens in a new tab)
-                    </span>
-                  </a>
-                ) : (
-                  <span className="inline-flex min-h-12 items-center rounded-full bg-primary/50 px-7 font-body text-sm font-semibold text-background">
-                    WhatsApp currently unavailable
-                  </span>
-                )}
+                <Link
+                  href="/#contact"
+                  className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 font-body text-sm font-semibold text-background transition-opacity hover:opacity-90 ${focusRing}`}
+                >
+                  <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                  Contact &amp; Location
+                </Link>
 
                 <Link
                   href="/services/therapies"
@@ -132,7 +112,7 @@ export default function MembershipPage() {
                     strokeWidth={1.25}
                     className="h-7 w-7 text-accent"
                   />
-                  <p className="mt-6 font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  <p className="mt-6 font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
                     Kanchan Ayurvedic Upachar Kendra
                   </p>
                 </div>
@@ -186,7 +166,7 @@ export default function MembershipPage() {
                 key={item.number}
                 className="rounded-lg border border-border bg-surface px-7 py-9 sm:px-8"
               >
-                <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
                   {item.number}
                 </p>
                 <h3 className="mt-6 font-heading text-3xl font-semibold leading-tight text-primary">
@@ -200,13 +180,10 @@ export default function MembershipPage() {
           </ul>
 
           <p className="mt-10 max-w-2xl border-l-2 border-accent pl-5 font-body text-sm leading-relaxed text-foreground/75">
-            This is a membership inquiry page, not an active
-            membership registration or payment system.
-            All membership terms require confirmation from
-            the centre.
+            Please confirm membership availability and terms directly with the centre.
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
