@@ -133,3 +133,80 @@ Enable managed backups or point-in-time recovery before publishing real data.
 Take a backup before a schema rollout and rehearse restoration into a separate
 staging database. Run migration, publication, and frontend checks against the
 restored copy before routing traffic to it.
+
+## Staff administration
+
+The /admin dashboard uses Auth0 Universal Login with the Auth0 Next.js SDK.
+Create a Regular Web Application in a clinic-controlled Auth0 tenant. Restrict
+its connections to provisioned staff, disable self-service signups and require
+MFA for this application. Set `APP_BASE_URL` to the deployed HTTPS origin.
+Allow that origin plus `/auth/callback` as a callback URL and the origin
+as an allowed logout URL. Configure `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`,
+`AUTH0_CLIENT_SECRET`, and `AUTH0_SECRET`. Generate a private 32-byte random
+hex secret for the SDK. Set `ADMIN_AUTH0_SUBJECTS` to exact, comma-separated
+Auth0 user IDs from that tenant. Email or a display name does not grant access.
+Leave cookie domain overrides unset. The SDK uses secure, HTTP-only host cookies
+and a fixed one-hour application session. Hosting must preserve the actual
+HTTPS origin for Next.js Server Action origin checks.
+
+Apply migrations with the owner account, then grant privileges to a dedicated
+writer login. Keep that login separate from the public reader and migration
+owner, with no elevated memberships, schema creation rights, or unrelated grants.
+
+```text
+npm run db:migrate
+psql -h <host> -U <catalog-owner> -d <database> -v catalog_writer=<writer-role> -f db/grant-therapy-writer.sql
+```
+
+Put the writer URL in the server-only `DATABASE_WRITER_URL`. The public catalog
+keeps its existing reader URL and grants. The editor can change the therapy
+name, plain-text detail description, own NPR price, catalog order within its
+category, and publication state. IDs, slugs, catalog-specific labels, featured
+order and package links remain fixed. Package-priced listings use their linked
+package price. Successful saves append an audit event in the same transaction.
+Reload after a concurrent edit conflict. Public changes follow the existing
+category and package publication rules and are visible on the next request.
+
+Keep `ADMIN_WRITES_ENABLED=false` until staging verifies real MFA sign-in,
+allowlist rejection, expiry, sign-out and the protected save flow. Enable only
+in database mode when those checks pass. The SDK uses stateless sessions.
+Remove a departing user's subject and redeploy for app-level revocation.
+Rotate the SDK secret to invalidate existing app sessions if necessary.
+
+Run `npm run test:admin` for mocked session-policy and input tests.
+`npm run test:admin:http` targets a running local production build with no
+Auth0 configuration and checks unauthenticated denial.
+`npm run test:admin:integration` needs the migrated and seeded disposable
+loopback test database described above, with the published reader grants
+for a passwordless fixture login named `catalog_web_test` and the therapy
+writer grants for a passwordless fixture login named `catalog_writer_test`.
+It uses mocked staff authorization and exercises real PostgreSQL writes,
+rollback, privilege checks, audit events and public visibility. Never run
+the fixture suite against a deployed database.
+
+The protected /admin/audit page uses a separate `DATABASE_AUDIT_URL` login.
+Apply the audit-reader grant after migration 003. For HTTPS rollout and
+real identity verification, follow [the staging checklist](docs/admin-staging.md).
+The disposable admin integration suite also needs a passwordless
+`catalog_audit_test` fixture login with the audit-reader grant.
+
+### Package editing
+
+Apply migration 004 and create a separate package writer login. As the catalog
+owner, run `db/grant-package-writer.sql` with the psql variable
+`package_writer` set to that login. Set its server-only connection URL as
+`DATABASE_PACKAGE_WRITER_URL`. Existing audit readers retain access when
+the projection is renamed. Run `db/grant-audit-reader.sql` after migration
+004 when provisioning a new audit reader.
+
+The Packages section edits each existing package at its stable ID. It keeps
+homepage, catalog, and detail descriptions separate. A package price is
+stored once and shared by linked therapy listings. Unpublishing the package
+hides those listings, removes the package from the sitemap, and makes its
+public detail URL return 404. The Admin write switch remains off by default.
+
+The package integration suite uses a disposable `kanchan_catalog_test`
+database with the existing QA roles and a passwordless fixture login named
+`catalog_package_writer_test` granted the package-writer privileges. Run
+`npm run test:admin:packages`. Set `TEST_ADMIN_PUBLIC_HTTP=true` with the
+fixture database-mode build running on port 3128 to verify public pages too.

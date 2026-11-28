@@ -32,7 +32,7 @@ test("production routes expose distinct metadata, headings and working inquiry l
   }
   assert.equal(titles.size, published.length);
   assert.ok(!titles.has(undefined));
-  for (const path of ["/services/therapies/unknown", "/services/packages/unknown", "/blog", "/support", "/contact", "/admin"]) {
+  for (const path of ["/services/therapies/unknown", "/services/packages/unknown", "/blog", "/support", "/contact"]) {
     assert.equal((await request(path)).status, 404, path);
   }
 });

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata(
     `/services/therapies/${treatment.slug}`,
     treatment.name,
-    `${treatment.name} at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${treatment.price}.`,
+    treatment.description ?? `${treatment.name} at Kanchan Ayurvedic Upachar Kendra, Naya Thimi, Bhaktapur, Nepal. ${treatment.price}.`,
   );
 }
 
@@ -64,9 +64,13 @@ export default async function TreatmentPage({ params }: PageProps) {
             </div>
 
             <p className="mt-8 max-w-xl font-body text-base leading-relaxed">
-              Our centre in Naya Thimi, Bhaktapur, can share more details about{" "}
-              {treatment.name} on inquiry. Please get in touch with the centre
-              to ask about this treatment.
+              {treatment.description ?? (
+                <>
+                  Our centre in Naya Thimi, Bhaktapur, can share more details about{" "}
+                  {treatment.name} on inquiry. Please get in touch with the centre
+                  to ask about this treatment.
+                </>
+              )}
             </p>
             <Link
               href="/#contact"

@@ -6,6 +6,7 @@ type PricedService = {
 export type TherapyDetail = PricedService & {
   readonly slug: string;
   readonly catalogName?: string;
+  readonly description?: string;
 };
 
 export type TherapyCatalogEntry = PricedService & {

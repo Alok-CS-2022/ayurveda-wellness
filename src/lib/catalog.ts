@@ -4,6 +4,7 @@ import { cache } from "react";
 import { packages } from "@/data/packages";
 import { featuredTherapies, therapyCategories } from "@/data/therapies";
 import * as database from "@/lib/db/catalog";
+import type { TherapyDetail } from "@/types/services";
 
 export function catalogSource(): "static" | "database" {
   const source = process.env.CATALOG_SOURCE;
@@ -32,7 +33,7 @@ export async function catalogPackages() {
   return await usesDatabase() ? database.listPackages() : packages;
 }
 
-export const catalogTherapy = cache(async (slug: string) =>
+export const catalogTherapy = cache(async (slug: string): Promise<TherapyDetail | null> =>
   await usesDatabase()
     ? database.findTherapy(slug)
     : featuredTherapies.find((therapy) => therapy.slug === slug) ?? null,

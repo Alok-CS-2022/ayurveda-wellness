@@ -194,6 +194,14 @@ try {
       assert.ok(dims.page <= dims.viewport && dims.main <= dims.viewport, JSON.stringify({width,path,dims}));
     }
   }
+  for (const width of [320, 1280]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 1, mobile: false });
+    await go("/admin");
+    assert.equal(await ev('document.querySelector("main h1").textContent'), "Staff administration");
+    assert.equal(await ev(`!!document.querySelector('nav[aria-label="Staff navigation"]')`), false);
+    assert.equal(await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), true);
+  }
+  console.log("Unauthenticated staff entry passed at mobile and desktop widths.");
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await go('/');
   await wait('!document.querySelector("#featured-treatments-heading").closest("section").querySelector("video")');

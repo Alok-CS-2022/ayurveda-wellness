@@ -33,7 +33,7 @@ test("PostgreSQL migration, seeding, public reads and constraints", async (t) =>
                (SELECT count(*)::int FROM catalog.therapies) AS therapies,
                (SELECT count(*)::int FROM catalog.packages) AS packages
       `);
-      assert.deepEqual(counts, { migrations: 1, categories: 5, therapies: 17, packages: 3 });
+      assert.deepEqual(counts, { migrations: 4, categories: 5, therapies: 17, packages: 3 });
     });
 
     await t.test("public queries match the static catalog, including order, exact prices and stable IDs", async () => {

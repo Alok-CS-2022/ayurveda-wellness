@@ -23,6 +23,7 @@ type TherapyDetailRow = {
   slug: string;
   name: string;
   catalog_name: string | null;
+  description: string | null;
   price_minor: number;
 };
 type CategoryRow = {
@@ -45,7 +46,7 @@ type PackageRow = {
   summary: string;
 };
 
-const detailColumns = "slug, name, catalog_name, price_minor";
+const detailColumns = "slug, name, catalog_name, price_minor, description";
 const packageColumns = "slug, name, kind, variant, duration_label, price_minor, home_description, catalog_description, summary";
 
 function therapyDetail(row: TherapyDetailRow): TherapyDetail {
@@ -54,6 +55,7 @@ function therapyDetail(row: TherapyDetailRow): TherapyDetail {
     name: row.name,
     price: formatCatalogPrice(row.price_minor),
     ...(row.catalog_name !== null && { catalogName: row.catalog_name }),
+    ...(row.description !== null && { description: row.description }),
   };
 }
 

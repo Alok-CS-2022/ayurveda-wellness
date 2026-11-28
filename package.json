@@ -14,9 +14,14 @@
     "db:seed": "node --env-file-if-exists=.env.local scripts/db.ts seed",
     "test:db": "node --conditions=react-server --test --test-isolation=none tests/database.test.mjs",
     "test:db:integration": "node --env-file-if-exists=.env.local --conditions=react-server --test --test-isolation=none tests/database.integration.mjs",
-    "test:db:http": "node --test --test-isolation=none tests/catalog.database.http.mjs"
+    "test:db:http": "node --test --test-isolation=none tests/catalog.database.http.mjs",
+    "test:admin": "node --conditions=react-server --test --test-isolation=none tests/admin.test.mjs tests/admin.packages.test.mjs",
+    "test:admin:integration": "node --conditions=react-server --test --test-isolation=none tests/admin.integration.mjs",
+    "test:admin:http": "node --test --test-isolation=none tests/admin.http.mjs",
+    "test:admin:packages": "node --conditions=react-server --test --test-isolation=none tests/admin.packages.integration.mjs"
   },
   "dependencies": {
+    "@auth0/nextjs-auth0": "^4.33.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
     "lucide-react": "^1.78.0",

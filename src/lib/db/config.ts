@@ -1,6 +1,6 @@
 import type { ClientConfig } from "pg";
 
-type DatabaseVariable = "DATABASE_URL" | "DATABASE_ADMIN_URL" | "TEST_DATABASE_URL";
+type DatabaseVariable = "DATABASE_URL" | "DATABASE_ADMIN_URL" | "TEST_DATABASE_URL" | "DATABASE_WRITER_URL" | "DATABASE_AUDIT_URL" | "DATABASE_PACKAGE_WRITER_URL";
 
 export class CatalogDatabaseError extends Error {
   readonly code: "not_configured" | "invalid_config" | "unavailable";

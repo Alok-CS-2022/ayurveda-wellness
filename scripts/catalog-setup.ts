@@ -79,10 +79,10 @@ export async function seedCatalog(client: Client): Promise<void> {
         INSERT INTO catalog.packages (
           id, slug, name, kind, variant, duration_label, price_minor,
           home_description, catalog_description, summary, display_order, published
-        ) VALUES ($1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, true)
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, true)
         ON CONFLICT (id) DO NOTHING
       `, [
-        entry.slug, entry.name, entry.type, entry.variant ?? null, entry.duration,
+        entry.slug, entry.slug, entry.name, entry.type, entry.variant ?? null, entry.duration,
         parseCatalogPrice(entry.price), entry.homeDescription, entry.catalogDescription, entry.summary, order,
       ]);
     }
