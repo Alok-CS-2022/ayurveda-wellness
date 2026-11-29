@@ -5,6 +5,7 @@ import { findAdminTherapy } from "@/lib/admin/therapies";
 import { adminWritesEnabled } from "@/lib/admin/security";
 import StaffShell from "../../StaffShell";
 import TherapyForm from "./TherapyForm";
+import TherapyImagePreview from "./TherapyImagePreview";
 
 export const dynamic = "force-dynamic";
 
@@ -27,8 +28,10 @@ export default async function TherapyEditor({ params }: Props) {
         <Link href={`/services/therapies/${therapy.slug}`} className="mt-3 inline-flex min-h-11 items-center underline">View public therapy page</Link>
       )}
       <div className="max-w-2xl">
+        <TherapyImagePreview therapyId={therapy.id} therapyName={therapy.name} />
         <TherapyForm therapy={therapy} editable={editable} />
       </div>
     </StaffShell>
   );
 }
+

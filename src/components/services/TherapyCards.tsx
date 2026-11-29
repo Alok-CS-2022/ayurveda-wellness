@@ -2,33 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { TherapyCategory } from "@/types/services";
+import { therapyImage } from "@/lib/therapy-images";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
-
-const therapyImages: Record<string, string> = {
-  "ayurvedic-massage": "/images/therapies/ayurvedic-massage.png",
-  "massageWithTherapy": "/images/therapies/massage-with-therapy.png",
-  "potli-massage-therapy": "/images/therapies/potli-massage-therapy.png",
-  "singleHerbalSteam": "/images/therapies/single-herbal-steam.png",
-  "singleSaunaSteam": "/images/therapies/single-sauna-steam.png",
-  "groupSaunaSteam": "/images/therapies/group-sauna-steam.png",
-  "ayurvedic-massage-herbal-steam": "/images/therapies/ayurvedic-massage-herbal-steam.png",
-  "ayurvedic-massage-sauna-steam": "/images/therapies/massage-sauna-steam.png",
-  "headMassageShiroDhara": "/images/therapies/head-massage-shirodhara.png",
-  "bastiCombination": "/images/therapies/basti-combination.png",
-  "shiro-dhara-seven-day": "/images/therapies/shirodhara-seven-days.png",
-  "matra-basti-one-week": "/images/therapies/matra-basti-one-week.png",
-  "ayurvedic-facial": "/images/therapies/ayurvedic-facial.png",
-  "acupuncture": "/images/therapies/acupuncture.png",
-  "leechTherapy": "/images/therapies/leech-therapy.png",
-  "kothiMusaKhil": "/images/therapies/kothi-musa-khil.png",
-  "detox-foot-spa": "/images/therapies/detox-foot-spa.png"
-};
-
-function therapyImage(id: string) {
-  return therapyImages[id] ?? "/images/therapies/ayurvedic-massage.png";
-}
 
 export default function TherapyCards({
   categories,
